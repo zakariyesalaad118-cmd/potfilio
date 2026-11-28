@@ -1,0 +1,8 @@
+{
+  "name": "MY DIGITAL HUB",
+  "description": "One Place. All My Digital Projects. A futuristic 3D developer portfolio and full-stack website management platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

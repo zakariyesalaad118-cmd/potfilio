@@ -1,0 +1,260 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "Portfolio software or web project managed in My Digital Hub.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "shortSummary": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Business Websites",
+            "Management Systems",
+            "E-commerce",
+            "Education Systems",
+            "Travel Websites",
+            "Personal Projects"
+          ]
+        },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "screenshots": { "type": "array", "description": "Up to 10 screenshot URLs" },
+        "technologies": { "type": "array", "description": "Up to 15 technology tags" },
+        "completionDate": { "type": "string", "maxLength": 32 },
+        "status": {
+          "type": "string",
+          "enum": ["Completed", "In Development", "Maintenance", "Archived"]
+        },
+        "liveUrl": { "type": "string", "maxLength": 500 },
+        "githubUrl": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "viewCount": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "description", "category", "status", "featured", "published", "createdAt", "updatedAt"]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "Technical skill with proficiency and category metadata.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "proficiency": { "type": "number" },
+        "color": { "type": "string", "maxLength": 32 },
+        "yearsExperience": { "type": "number" },
+        "description": { "type": "string", "maxLength": 300 },
+        "displayOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "proficiency", "color", "displayOrder", "updatedAt"]
+    },
+    "Website": {
+      "title": "Website",
+      "description": "Registered production or staging URL monitored for uptime and latency.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "url": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["ONLINE", "OFFLINE", "UNKNOWN"] },
+        "responseTimeMs": { "type": "number" },
+        "statusCode": { "type": "number" },
+        "lastError": { "type": "string", "maxLength": 500 },
+        "checkIntervalMinutes": { "type": "number" },
+        "uptimePercent": { "type": "number" },
+        "totalChecks": { "type": "number" },
+        "successfulChecks": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "lastCheckedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "url", "status", "checkIntervalMinutes", "totalChecks", "successfulChecks", "createdAt", "updatedAt"]
+    },
+    "WebsiteMonitoringLog": {
+      "title": "WebsiteMonitoringLog",
+      "description": "Individual historical uptime check result for a monitored website.",
+      "type": "object",
+      "properties": {
+        "websiteId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "websiteName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "url": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["ONLINE", "OFFLINE", "UNKNOWN"] },
+        "responseTimeMs": { "type": "number" },
+        "statusCode": { "type": "number" },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "isDemo": { "type": "boolean" },
+        "checkedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["websiteId", "websiteName", "url", "status", "responseTimeMs", "isDemo", "checkedAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Private client record with assigned project, budget, timeline, and notes.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "companyName": { "type": "string", "maxLength": 120 },
+        "projectAssigned": { "type": "string", "maxLength": 150 },
+        "projectStatus": {
+          "type": "string",
+          "enum": ["Planning", "In Progress", "Review", "Completed", "On Hold"]
+        },
+        "startDate": { "type": "string", "maxLength": 32 },
+        "deadline": { "type": "string", "maxLength": 32 },
+        "budget": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 3000 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "projectStatus", "budget", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Message submitted through the public portfolio contact form.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["unread", "read"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "PortfolioVisit": {
+      "title": "PortfolioVisit",
+      "description": "Recorded public portfolio page visit for real analytics.",
+      "type": "object",
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "deviceType": { "type": "string", "enum": ["desktop", "tablet", "mobile"] },
+        "isDemo": { "type": "boolean" },
+        "visitedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["path", "deviceType", "isDemo", "visitedAt"]
+    },
+    "ProjectView": {
+      "title": "ProjectView",
+      "description": "Recorded view event for a specific portfolio project.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "projectTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "isDemo": { "type": "boolean" },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "projectTitle", "isDemo", "viewedAt"]
+    },
+    "ProfileSettings": {
+      "title": "ProfileSettings",
+      "description": "Public developer profile, biography, education, and contact links.",
+      "type": "object",
+      "properties": {
+        "developerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "headline": { "type": "string", "maxLength": 200 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "biography": { "type": "string", "maxLength": 3000 },
+        "journey": { "type": "string", "maxLength": 3000 },
+        "education": { "type": "string", "maxLength": 1500 },
+        "experience": { "type": "string", "maxLength": 2000 },
+        "interests": { "type": "string", "maxLength": 1000 },
+        "careerGoals": { "type": "string", "maxLength": 1500 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "whatsapp": { "type": "string", "maxLength": 50 },
+        "githubUrl": { "type": "string", "maxLength": 500 },
+        "linkedinUrl": { "type": "string", "maxLength": 500 },
+        "facebookUrl": { "type": "string", "maxLength": 500 },
+        "cvUrl": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["developerName", "biography", "email", "updatedAt"]
+    },
+    "WebsiteSettings": {
+      "title": "WebsiteSettings",
+      "description": "Global site branding, SEO metadata, and theme preferences.",
+      "type": "object",
+      "properties": {
+        "siteTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "metaTitle": { "type": "string", "maxLength": 160 },
+        "metaDescription": { "type": "string", "maxLength": 500 },
+        "defaultTheme": { "type": "string", "enum": ["dark", "light"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteTitle", "tagline", "defaultTheme", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator identity record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Publicly readable when published is true; full CRUD for admin."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/Skill" },
+      "description": "Publicly readable technical skills; full CRUD for admin."
+    },
+    "/websites/{websiteId}": {
+      "schema": { "$ref": "#/entities/Website" },
+      "description": "Admin-only monitored website URLs and current status."
+    },
+    "/website_monitoring_logs/{logId}": {
+      "schema": { "$ref": "#/entities/WebsiteMonitoringLog" },
+      "description": "Admin-only historical uptime and latency check logs."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Admin-only client records and assigned projects."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Publicly creatable contact messages; admin-only read/update/delete."
+    },
+    "/portfolio_visits/{visitId}": {
+      "schema": { "$ref": "#/entities/PortfolioVisit" },
+      "description": "Publicly creatable visit logs; admin-only read/delete."
+    },
+    "/project_views/{viewId}": {
+      "schema": { "$ref": "#/entities/ProjectView" },
+      "description": "Publicly creatable project view events; admin-only read/delete."
+    },
+    "/settings/profile": {
+      "schema": { "$ref": "#/entities/ProfileSettings" },
+      "description": "Publicly readable developer profile; admin-only write."
+    },
+    "/settings/website": {
+      "schema": { "$ref": "#/entities/WebsiteSettings" },
+      "description": "Publicly readable website branding/SEO config; admin-only write."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin UID registry."
+    }
+  }
+}
